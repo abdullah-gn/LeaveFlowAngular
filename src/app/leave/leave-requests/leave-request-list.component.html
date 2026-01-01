@@ -1,0 +1,77 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title">{{ '::LeaveRequests' | abpLocalization }}</h5>
+  </div>
+
+  <div class="card-body">
+    <!-- Filters -->
+    <div class="row mb-3">
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="selectedLeaveTypeId" (change)="onFilterChange()">
+          <option [ngValue]="undefined">{{ '::AllLeaveTypes' | abpLocalization }}</option>
+          <option *ngFor="let type of leaveTypes" [ngValue]="type.id">{{ type.name }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="selectedStatus" (change)="onFilterChange()">
+          <option [ngValue]="undefined">{{ '::AllStatuses' | abpLocalization }}</option>
+          <option [ngValue]="LeaveRequestStatus.Pending">{{ '::LeaveRequestStatus:Pending' | abpLocalization }}</option>
+          <option [ngValue]="LeaveRequestStatus.Approved">{{ '::LeaveRequestStatus:Approved' | abpLocalization }}</option>
+          <option [ngValue]="LeaveRequestStatus.Rejected">{{ '::LeaveRequestStatus:Rejected' | abpLocalization }}</option>
+          <option [ngValue]="LeaveRequestStatus.Cancelled">{{ '::LeaveRequestStatus:Cancelled' | abpLocalization }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-secondary" (click)="clearFilters()">
+          {{ '::Clear' | abpLocalization }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>{{ '::Requester' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:LeaveType' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:StartDate' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:EndDate' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:TotalDays' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:Status' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:Reason' | abpLocalization }}</th>
+            <th>{{ '::Approver' | abpLocalization }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let request of leaveRequests">
+            <td>{{ request.requesterName }}</td>
+            <td>{{ request.leaveTypeName }}</td>
+            <td>{{ formatDate(request.startDate) }}</td>
+            <td>{{ formatDate(request.endDate) }}</td>
+            <td>{{ request.totalDays }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(request.status)">
+                {{ getStatusText(request.status) }}
+              </span>
+            </td>
+            <td>{{ request.reason }}</td>
+            <td>{{ request.approverName || '-' }}</td>
+          </tr>
+          <tr *ngIf="leaveRequests.length === 0">
+            <td colspan="8" class="text-center">{{ '::NoData' | abpLocalization }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <ngb-pagination
+      *ngIf="totalCount > pageSize"
+      [collectionSize]="totalCount"
+      [(page)]="page"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange()"
+    ></ngb-pagination>
+  </div>
+</div>

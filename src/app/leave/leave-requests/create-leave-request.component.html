@@ -1,0 +1,108 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title">{{ '::LeaveRequest:CreateNew' | abpLocalization }}</h5>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label" for="leaveTypeId">
+              {{ '::LeaveRequest:LeaveType' | abpLocalization }} *
+            </label>
+            <select id="leaveTypeId" class="form-select" formControlName="leaveTypeId">
+              <option value="">{{ '::SelectLeaveType' | abpLocalization }}</option>
+              <option *ngFor="let type of leaveTypes" [value]="type.id">
+                {{ type.name }} ({{ type.defaultDays }} days)
+              </option>
+            </select>
+          </div>
+
+          <!-- Balance Info -->
+          <div class="alert alert-info" *ngIf="selectedBalance">
+            <strong>{{ '::LeaveBalance' | abpLocalization }}:</strong>
+            <br />
+            {{ '::LeaveBalance:TotalDays' | abpLocalization }}: {{ selectedBalance.totalDays }}
+            <br />
+            {{ '::LeaveBalance:UsedDays' | abpLocalization }}: {{ selectedBalance.usedDays }}
+            <br />
+            {{ '::LeaveBalance:RemainingDays' | abpLocalization }}:
+            <strong>{{ selectedBalance.remainingDays }}</strong>
+          </div>
+
+          <div class="alert alert-warning" *ngIf="form.get('leaveTypeId')?.value && !selectedBalance">
+            {{ '::NoBalanceWarning' | abpLocalization }}
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label" for="startDate">
+              {{ '::LeaveRequest:StartDate' | abpLocalization }} *
+            </label>
+            <input
+              type="date"
+              id="startDate"
+              class="form-control"
+              formControlName="startDate"
+              [min]="getTodayDate()"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="endDate">
+              {{ '::LeaveRequest:EndDate' | abpLocalization }} *
+            </label>
+            <input
+              type="date"
+              id="endDate"
+              class="form-control"
+              formControlName="endDate"
+              [min]="form.get('startDate')?.value || getTodayDate()"
+            />
+          </div>
+
+          <!-- Calculated Days -->
+          <div class="alert" [ngClass]="calculatedDays > (selectedBalance?.remainingDays || 0) ? 'alert-danger' : 'alert-success'" *ngIf="calculatedDays > 0">
+            <strong>{{ '::LeaveRequest:TotalDays' | abpLocalization }}:</strong> {{ calculatedDays }}
+            <span *ngIf="calculatedDays > (selectedBalance?.remainingDays || 0)">
+              ({{ '::ExceedsBalance' | abpLocalization }})
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="reason">
+          {{ '::LeaveRequest:Reason' | abpLocalization }} *
+        </label>
+        <textarea
+          id="reason"
+          class="form-control"
+          formControlName="reason"
+          rows="4"
+          maxlength="500"
+          placeholder="{{ '::EnterReason' | abpLocalization }}"
+        ></textarea>
+        <small class="text-muted">
+          {{ form.get('reason')?.value?.length || 0 }}/500
+        </small>
+      </div>
+
+      <div class="text-end">
+        <button type="button" class="btn btn-secondary me-2" (click)="cancel()">
+          {{ '::Cancel' | abpLocalization }}
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="form.invalid || isSubmitting || calculatedDays > (selectedBalance?.remainingDays || 0)"
+        >
+          <i class="fa fa-check me-1"></i>
+          {{ '::Submit' | abpLocalization }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

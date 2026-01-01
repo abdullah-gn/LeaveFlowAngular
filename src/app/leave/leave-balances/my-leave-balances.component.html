@@ -1,0 +1,75 @@
+<div class="card">
+  <div class="card-header">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h5 class="card-title mb-0">{{ '::LeaveBalances' | abpLocalization }}</h5>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex justify-content-end align-items-center">
+          <label class="me-2">{{ '::LeaveBalance:Year' | abpLocalization }}:</label>
+          <select class="form-select w-auto" [(ngModel)]="selectedYear" (change)="onYearChange()">
+            <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && balances.length === 0" class="text-center py-5">
+      <i class="fa fa-calendar-times fa-3x text-muted mb-3"></i>
+      <p class="text-muted">{{ '::NoBalancesFound' | abpLocalization }}</p>
+    </div>
+
+    <div class="row" *ngIf="!isLoading && balances.length > 0">
+      <div class="col-md-6 col-lg-4 mb-4" *ngFor="let balance of balances">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h6 class="card-title text-primary">{{ balance.leaveTypeName }}</h6>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <small class="text-muted">{{ '::Used' | abpLocalization }}</small>
+                <small>{{ balance.usedDays }} / {{ balance.totalDays }} {{ '::Days' | abpLocalization }}</small>
+              </div>
+              <div class="progress" style="height: 10px;">
+                <div
+                  class="progress-bar"
+                  [ngClass]="getProgressClass(balance)"
+                  [style.width.%]="getProgressPercentage(balance)"
+                ></div>
+              </div>
+            </div>
+
+            <div class="row text-center">
+              <div class="col-4">
+                <div class="border-end">
+                  <h5 class="mb-0 text-primary">{{ balance.totalDays }}</h5>
+                  <small class="text-muted">{{ '::Total' | abpLocalization }}</small>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="border-end">
+                  <h5 class="mb-0 text-warning">{{ balance.usedDays }}</h5>
+                  <small class="text-muted">{{ '::Used' | abpLocalization }}</small>
+                </div>
+              </div>
+              <div class="col-4">
+                <div>
+                  <h5 class="mb-0 text-success">{{ balance.remainingDays }}</h5>
+                  <small class="text-muted">{{ '::Remaining' | abpLocalization }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

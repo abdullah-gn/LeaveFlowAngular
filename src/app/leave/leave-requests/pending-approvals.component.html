@@ -1,0 +1,135 @@
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title">{{ '::LeaveRequest:PendingApprovals' | abpLocalization }}</h5>
+  </div>
+
+  <div class="card-body">
+    <!-- Filters -->
+    <div class="row mb-3">
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="selectedLeaveTypeId" (change)="onFilterChange()">
+          <option [ngValue]="undefined">{{ '::AllLeaveTypes' | abpLocalization }}</option>
+          <option *ngFor="let type of leaveTypes" [ngValue]="type.id">{{ type.name }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>{{ '::Actions' | abpLocalization }}</th>
+            <th>{{ '::Requester' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:LeaveType' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:StartDate' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:EndDate' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:TotalDays' | abpLocalization }}</th>
+            <th>{{ '::LeaveRequest:Reason' | abpLocalization }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let request of leaveRequests">
+            <td>
+              <button class="btn btn-success btn-sm me-1" (click)="openApproveModal(approveModal, request)">
+                <i class="fa fa-check"></i> {{ '::LeaveRequest:Approve' | abpLocalization }}
+              </button>
+              <button class="btn btn-danger btn-sm" (click)="openRejectModal(rejectModal, request)">
+                <i class="fa fa-times"></i> {{ '::LeaveRequest:Reject' | abpLocalization }}
+              </button>
+            </td>
+            <td>{{ request.requesterName }}</td>
+            <td>{{ request.leaveTypeName }}</td>
+            <td>{{ formatDate(request.startDate) }}</td>
+            <td>{{ formatDate(request.endDate) }}</td>
+            <td>{{ request.totalDays }}</td>
+            <td>{{ request.reason }}</td>
+          </tr>
+          <tr *ngIf="leaveRequests.length === 0">
+            <td colspan="7" class="text-center">{{ '::NoPendingApprovals' | abpLocalization }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <ngb-pagination
+      *ngIf="totalCount > pageSize"
+      [collectionSize]="totalCount"
+      [(page)]="page"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange()"
+    ></ngb-pagination>
+  </div>
+</div>
+
+<!-- Approve Modal -->
+<ng-template #approveModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">{{ '::LeaveRequest:Approve' | abpLocalization }}</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body" *ngIf="selectedRequest">
+    <div class="alert alert-info">
+      <strong>{{ selectedRequest.requesterName }}</strong> is requesting
+      <strong>{{ selectedRequest.totalDays }}</strong> days of
+      <strong>{{ selectedRequest.leaveTypeName }}</strong>
+      <br />
+      From: {{ formatDate(selectedRequest.startDate) }} To: {{ formatDate(selectedRequest.endDate) }}
+      <br />
+      Reason: {{ selectedRequest.reason }}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">{{ '::LeaveRequest:ApproverNotes' | abpLocalization }} (Optional)</label>
+      <textarea class="form-control" [(ngModel)]="approverNotes" rows="3"></textarea>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+    <button type="button" class="btn btn-success" (click)="approve(modal)">
+      <i class="fa fa-check me-1"></i>
+      {{ '::LeaveRequest:Approve' | abpLocalization }}
+    </button>
+  </div>
+</ng-template>
+
+<!-- Reject Modal -->
+<ng-template #rejectModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">{{ '::LeaveRequest:Reject' | abpLocalization }}</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body" *ngIf="selectedRequest">
+    <div class="alert alert-warning">
+      <strong>{{ selectedRequest.requesterName }}</strong> is requesting
+      <strong>{{ selectedRequest.totalDays }}</strong> days of
+      <strong>{{ selectedRequest.leaveTypeName }}</strong>
+      <br />
+      From: {{ formatDate(selectedRequest.startDate) }} To: {{ formatDate(selectedRequest.endDate) }}
+      <br />
+      Reason: {{ selectedRequest.reason }}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">{{ '::LeaveRequest:ApproverNotes' | abpLocalization }} *</label>
+      <textarea
+        class="form-control"
+        [(ngModel)]="rejectNotes"
+        rows="3"
+        placeholder="{{ '::RejectReasonPlaceholder' | abpLocalization }}"
+      ></textarea>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">
+      {{ '::Cancel' | abpLocalization }}
+    </button>
+    <button type="button" class="btn btn-danger" [disabled]="!rejectNotes" (click)="reject(modal)">
+      <i class="fa fa-times me-1"></i>
+      {{ '::LeaveRequest:Reject' | abpLocalization }}
+    </button>
+  </div>
+</ng-template>

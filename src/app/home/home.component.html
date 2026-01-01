@@ -1,0 +1,206 @@
+<div class="container-fluid">
+  <!-- Hero Section -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card overflow-hidden border-0" style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #0891b2 100%);">
+        <div class="card-body py-5">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <div class="d-flex align-items-center mb-3">
+                <img src="assets/images/logo-icon.svg" alt="LeaveFlow" style="width: 60px; height: 60px;" class="me-3">
+                <div>
+                  <h1 class="display-5 fw-bold mb-0 text-white">LeaveFlow</h1>
+                  <p class="lead mb-0 text-white">Employee Leave Management System</p>
+                </div>
+              </div>
+              <p class="fs-5 text-white mb-4">
+                Streamline your leave management process with our modern, intuitive platform. 
+                Request, approve, and track leaves effortlessly.
+              </p>
+              
+              @if(!hasLoggedIn) {
+                <button (click)="login()" class="btn btn-light btn-lg px-5">
+                  <i class="fa fa-sign-in me-2"></i>
+                  Get Started
+                </button>
+              } @else {
+                <a routerLink="/leave/my-balances" class="btn btn-light btn-lg px-4 me-2">
+                  <i class="fa fa-chart-pie me-2"></i>
+                  View My Balances
+                </a>
+                <a routerLink="/leave/create-request" class="btn btn-outline-light btn-lg px-4">
+                  <i class="fa fa-plus me-2"></i>
+                  New Request
+                </a>
+              }
+            </div>
+            <div class="col-lg-4 text-center d-none d-lg-block">
+              <i class="fa fa-calendar-check text-white" style="font-size: 150px; opacity: 0.3;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if(hasLoggedIn) {
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <h4 class="text-muted mb-3">
+          <i class="fa fa-bolt me-2"></i>Quick Actions
+        </h4>
+      </div>
+      
+      <div class="col-md-6 col-lg-3 mb-3">
+        <a routerLink="/leave/my-balances" class="card h-100 text-decoration-none hover-shadow">
+          <div class="card-body text-center py-4">
+            <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex p-3 mb-3">
+              <i class="fa fa-chart-pie fa-2x text-primary"></i>
+            </div>
+            <h5 class="card-title text-dark">My Balances</h5>
+            <p class="card-text text-muted small">View your available leave days</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-3">
+        <a routerLink="/leave/create-request" class="card h-100 text-decoration-none hover-shadow">
+          <div class="card-body text-center py-4">
+            <div class="rounded-circle bg-success bg-opacity-10 d-inline-flex p-3 mb-3">
+              <i class="fa fa-plus-circle fa-2x text-success"></i>
+            </div>
+            <h5 class="card-title text-dark">New Request</h5>
+            <p class="card-text text-muted small">Submit a new leave request</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-3">
+        <a routerLink="/leave/my-requests" class="card h-100 text-decoration-none hover-shadow">
+          <div class="card-body text-center py-4">
+            <div class="rounded-circle bg-info bg-opacity-10 d-inline-flex p-3 mb-3">
+              <i class="fa fa-list-alt fa-2x text-info"></i>
+            </div>
+            <h5 class="card-title text-dark">My Requests</h5>
+            <p class="card-text text-muted small">Track your leave requests</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-3">
+        <a routerLink="/leave/pending-approvals" class="card h-100 text-decoration-none hover-shadow">
+          <div class="card-body text-center py-4">
+            <div class="rounded-circle bg-warning bg-opacity-10 d-inline-flex p-3 mb-3">
+              <i class="fa fa-clock fa-2x text-warning"></i>
+            </div>
+            <h5 class="card-title text-dark">Pending Approvals</h5>
+            <p class="card-text text-muted small">Review team leave requests</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row">
+      <div class="col-12">
+        <h4 class="text-muted mb-3">
+          <i class="fa fa-star me-2"></i>Features
+        </h4>
+      </div>
+      
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="rounded bg-primary bg-opacity-10 p-2 me-3">
+                <i class="fa fa-calendar-alt text-primary"></i>
+              </div>
+              <h6 class="mb-0">Easy Scheduling</h6>
+            </div>
+            <p class="text-muted small mb-0">
+              Request leaves with just a few clicks. Select dates, choose leave type, and submit.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="rounded bg-success bg-opacity-10 p-2 me-3">
+                <i class="fa fa-check-double text-success"></i>
+              </div>
+              <h6 class="mb-0">Quick Approvals</h6>
+            </div>
+            <p class="text-muted small mb-0">
+              Managers can approve or reject requests instantly with optional notes.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="rounded bg-info bg-opacity-10 p-2 me-3">
+                <i class="fa fa-chart-bar text-info"></i>
+              </div>
+              <h6 class="mb-0">Balance Tracking</h6>
+            </div>
+            <p class="text-muted small mb-0">
+              Real-time visibility of your leave balances across all leave types.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <!-- Features for non-logged in users -->
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center py-5">
+            <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex p-4 mb-4">
+              <i class="fa fa-calendar-check fa-3x text-primary"></i>
+            </div>
+            <h4>Easy Leave Requests</h4>
+            <p class="text-muted">
+              Submit leave requests in seconds. Choose your dates, select leave type, and you're done.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center py-5">
+            <div class="rounded-circle bg-success bg-opacity-10 d-inline-flex p-4 mb-4">
+              <i class="fa fa-users fa-3x text-success"></i>
+            </div>
+            <h4>Team Management</h4>
+            <p class="text-muted">
+              Managers can approve or reject requests with a single click. Keep your team organized.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center py-5">
+            <div class="rounded-circle bg-warning bg-opacity-10 d-inline-flex p-4 mb-4">
+              <i class="fa fa-chart-pie fa-3x text-warning"></i>
+            </div>
+            <h4>Balance Tracking</h4>
+            <p class="text-muted">
+              Always know how many leave days you have. Real-time balance updates after each request.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

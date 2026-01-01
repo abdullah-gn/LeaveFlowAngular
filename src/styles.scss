@@ -1,0 +1,117 @@
+/* You can add global styles to this file, and also import other style files */
+
+@keyframes donut-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+:root {
+  --lpx-logo: url('/assets/images/logo.svg');
+  --lpx-logo-icon: url('/assets/images/logo-icon.svg');
+  --lpx-theme-color: #0ea5e9;
+  --lpx-brand: #0ea5e9;
+}
+
+.donut {
+  display: inline-block;
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-left-color: #0ea5e9;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: donut-spin 1.2s linear infinite;
+
+  &.centered {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+// LeaveFlow Custom Styles - Sky Blue Theme
+.btn-primary {
+  background-color: #0ea5e9;
+  border-color: #0ea5e9;
+
+  &:hover, &:focus {
+    background-color: #0284c7;
+    border-color: #0284c7;
+  }
+}
+
+.bg-primary {
+  background-color: #0ea5e9 !important;
+}
+
+.text-primary {
+  color: #0ea5e9 !important;
+}
+
+.border-primary {
+  border-color: #0ea5e9 !important;
+}
+
+// Card hover effect
+.card-hover {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Badge colors for leave status
+.badge-pending {
+  background-color: #fbbf24;
+  color: #1f2937;
+}
+
+.badge-approved {
+  background-color: #10b981;
+  color: white;
+}
+
+.badge-rejected {
+  background-color: #ef4444;
+  color: white;
+}
+
+.badge-cancelled {
+  background-color: #6b7280;
+  color: white;
+}
+
+// ABP Logo overrides (keeping for compatibility)
+.abp-logo {
+  background-repeat: no-repeat;
+}
+
+.abp-support {
+  width: 178px;
+  height: 30px;
+  background-image: url('/assets/images/getting-started/abp-support.svg');
+}
+
+.abp-community {
+  width: 215px;
+  height: 30px;
+  background-image: url('/assets/images/getting-started/abp-community.svg');
+}
+
+.abp-blog {
+  width: 142px;
+  height: 30px;
+  background-image: url('/assets/images/getting-started/abp-blog.svg');
+}
+
+.logo-x {
+  width: 20px;
+  height: 20px;
+  background-image: url('/assets/images/getting-started/x.svg');
+}
